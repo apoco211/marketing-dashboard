@@ -1,12 +1,12 @@
 {
   "name": "marketing-dashboard",
   "short_name": "marketing-da",
-  "description": "marketing-dashboard - ✨ #10b981 테마",
+  "description": "marketing-dashboard - 🏠 #f97316 테마",
   "start_url": "./index.html",
   "display": "standalone",
   "scope": "./",
   "background_color": "#ffffff",
-  "theme_color": "#10b981",
+  "theme_color": "#f97316",
   "icons": [
     {
       "src": "./icon-192.png",
