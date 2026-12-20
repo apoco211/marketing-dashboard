@@ -1,13 +1,12 @@
 {
-  "name": "마케팅 대시보드",
-  "short_name": "마케팅 대시보드",
-  "description": "빌더스튜디오랩 마케팅 성과 대시보드",
-  "lang": "ko",
+  "name": "marketing-dashboard",
+  "short_name": "marketing-da",
+  "description": "marketing-dashboard - ✨ #10b981 테마",
   "start_url": "./index.html",
   "display": "standalone",
   "scope": "./",
-  "background_color": "#0b1020",
-  "theme_color": "#0b1020",
+  "background_color": "#ffffff",
+  "theme_color": "#10b981",
   "icons": [
     {
       "src": "./icon-192.png",
