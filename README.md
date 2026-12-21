@@ -38,8 +38,13 @@
 | 메서드 | 요청 | 설명 |
 | --- | --- | --- |
 | GET | `?action=ping&pin=…` | PIN 확인 |
-| GET | `?action=dashboard&pin=…&days=7&date=YYYY-MM-DD` | 대시보드 전체 집계 JSON |
+| GET | `?action=dashboard&pin=…&days=7&date=YYYY-MM-DD` | 대시보드 전체 집계 JSON (`data.blogExposure` 에 `블로그노출` 탭 포함) |
 | POST | `{ "action":"external", "pin":…, "date":…, "values":{…}, "memo":"" }` | 외부지표 저장 |
 | POST | `{ "action":"reverse", "pin":…, "date":…, "item":{…} }` | 역방향 일지 상태 저장 |
 | POST | `{ "action":"platform", "pin":…, "date":…, "item":{…} }` | 플랫폼 성과 저장 |
+| POST | `{ "action":"blogcheck", "pin":…, "checkedAt":…, "items":[{title,url,published,status}] }` | `블로그노출` 탭 전체 갱신 (0토큰 정기 노출 점검 스크립트가 호출 · status: `정상`/`누락의심`/`반영중`) |
 | POST | `{ "eventType":"track", … }` | 유입 추적 이벤트 기록 |
+
+## 블로그 노출 점검 (`블로그노출` 탭)
+
+`apoco21` 네이버 블로그 최근 글(공개 RSS 기준)이 네이버 블로그 검색에 노출되는지 0토큰 스크립트가 점검해 `블로그노출` 탭에 기록합니다. 컬럼은 `제목` · `URL` · `발행일` · `노출상태` · `최근점검일`이며, `data.blogExposure` 는 `{ checkedAt, total, missing, counts:{정상,누락의심,반영중}, items:[{title,url,published,status,checkedAt}] }` 모양입니다.
