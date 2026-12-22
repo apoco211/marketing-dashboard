@@ -41,6 +41,9 @@
  *   · POST { action:"external", pin, date, values:{blog,kin,youtube}, memo }
  *   · POST { action:"reverse",  pin, date, item:{seq,channel,type,target,url,status,memo} }
  *   · POST { action:"platform", pin, date, item:{platform,status,memo,metrics,rows,biz} }  ← 플랫폼성과 upsert
+ *   · POST { action:"blogcheck", pin, checkedAt, items:[{title,url,published,status}] }  ← 블로그노출 탭 전체 갱신
+ *          (status: '정상' | '누락의심' | '반영중' — check.sh 0토큰 정기점검이 보냄)
+ *   · GET  ?action=dashboard... 응답 data.blogExposure 에 블로그노출 탭 내용 포함
  *   · POST { eventType:"track", event, sessionId, src, step, path, ts, ... }  ← 추적(track.js)
  *          추적 요청은 상담 행을 만들지 않고 메일도 보내지 않습니다.
  *
@@ -56,6 +59,7 @@ var DASHBOARD_CONFIG = {
   REVERSE_SHEET: '역방향일지',
   PLATFORM_SHEET: '플랫폼성과',
   CONSULT_SHEET: '상담접수',
+  BLOG_SHEET: '블로그노출',
   TZ: 'Asia/Seoul',
   PIN_PROPERTY: 'DASHBOARD_PIN',
   DEFAULT_PIN: '',
@@ -67,6 +71,9 @@ var DASHBOARD_CONFIG = {
 var LOG_HEADERS = ['기록일시', '이벤트', '단계', '세션ID', '유입채널', 'UTM소스', 'UTM매체', 'UTM캠페인', '페이지', '경로', '유입경로', '체류ms', '사유', '부가정보', '이벤트키'];
 var EXTERNAL_HEADERS = ['날짜', '플랫폼', '조회수', '메모', '갱신시각'];
 var REVERSE_HEADERS = ['날짜', '순번', '채널', '유형', '대상', 'URL', '상태', '처리시각', '메모'];
+/* 블로그노출: apoco21 네이버 블로그 최근 글의 검색 노출 점검 결과 (0토큰 check.sh 가 POST action:blogcheck 로 갱신) */
+var BLOG_HEADERS = ['제목', 'URL', '발행일', '노출상태', '최근점검일'];
+var BLOG_STATUSES = ['정상', '누락의심', '반영중'];
 /* 플랫폼성과: 한 행 = 날짜 × 플랫폼 × 상품(크몽 P1~P3). 상품 칸이 빈 행이 플랫폼 요약 행(지표·실적·메모). */
 var PLATFORM_HEADERS = ['날짜', '플랫폼', '상품', '노출', '클릭', '비즈머니', '문의', '받은요청', '매칭', '고객열람', '답장', '잔여캐시', '프로필조회', '채팅문의', '단골', '지역광고', '상태', '진단메모', '상담', '계약', '수주금액', '지출', '순수익', '갱신시각'];
 var PLATFORM_ORDER = ['kmong', 'soomgo', 'daangn'];
@@ -141,12 +148,13 @@ function dashboardHandlePost_(body) {
   if (!body || typeof body !== 'object') return null;
   if (isTrackPayload_(body)) return handleTrack_(body);
   var action = String(body.action || '');
-  if (action !== 'external' && action !== 'reverse' && action !== 'platform') return null;
+  if (action !== 'external' && action !== 'reverse' && action !== 'platform' && action !== 'blogcheck') return null;
   if (!checkDashboardPin_(body.pin)) {
     return jsonOut_({ ok: false, code: 'bad_pin', message: 'PIN이 일치하지 않습니다.' });
   }
   if (action === 'external') return saveExternal_(body);
   if (action === 'platform') return savePlatform_(body);
+  if (action === 'blogcheck') return saveBlogCheck_(body);
   return saveReverse_(body);
 }
 
@@ -445,6 +453,64 @@ function savePlatform_(body) {
   }
 }
 
+/* ── 3-4. 블로그 노출 점검 결과 저장 → 블로그노출 탭 전체 교체 ──────────────
+ * check.sh(0토큰 정기점검)가 공개 RSS + 네이버 블로그 검색으로 확인한 '최근 글' 목록을
+ * 통째로 보낸다.  POST { action:'blogcheck', pin, checkedAt:'YYYY-MM-DD HH:mm',
+ *                        items:[{title, url, published, status}] }
+ *   · status 는 '정상' | '누락의심' | '반영중' 만 허용
+ *   · 한 번의 실행 결과가 시트의 현재 상태 — 기존 행을 지우고 새 목록으로 덮어쓴다.
+ */
+function saveBlogCheck_(body) {
+  try {
+    var items = body.items;
+    if (!Array.isArray(items)) {
+      return jsonOut_({ ok: false, code: 'bad_items', message: 'items 배열이 필요합니다.' });
+    }
+    if (items.length > 200) {
+      return jsonOut_({ ok: false, code: 'too_many_items', message: '한 번에 200건까지 저장할 수 있습니다.' });
+    }
+    var checkedAt = String(body.checkedAt || '').trim().slice(0, 30);
+    if (!checkedAt) checkedAt = Utilities.formatDate(new Date(), DASHBOARD_CONFIG.TZ, 'yyyy-MM-dd HH:mm');
+    var rows = [];
+    var counts = { '정상': 0, '누락의심': 0, '반영중': 0 };
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i] || {};
+      var title = String(it.title || '').trim().slice(0, 200);
+      var url = String(it.url || '').trim().slice(0, 300);
+      var published = String(it.published || '').trim().slice(0, 30);
+      var status = String(it.status || '').trim();
+      if (!title || !url) {
+        return jsonOut_({ ok: false, code: 'bad_item', message: 'items[' + i + '] 에 title/url 이 필요합니다.' });
+      }
+      if (BLOG_STATUSES.indexOf(status) < 0) {
+        return jsonOut_({ ok: false, code: 'bad_status', message: 'items[' + i + '] status 는 정상/누락의심/반영중 중 하나여야 합니다.' });
+      }
+      counts[status]++;
+      rows.push([title, url, published, status, checkedAt]);
+    }
+
+    var sheet = ensureSheet_(DASHBOARD_CONFIG.BLOG_SHEET, BLOG_HEADERS);
+    var lock = LockService.getScriptLock();
+    lock.waitLock(15000);
+    try {
+      var lastRow = sheet.getLastRow();
+      if (lastRow >= 2) {
+        sheet.getRange(2, 1, lastRow - 1, BLOG_HEADERS.length).clearContent();
+      }
+      if (rows.length) {
+        // 발행일·노출상태·최근점검일은 날짜로 해석되지 않게 글자 형식으로 고정 (시트 TZ가 Etc/GMT라 날짜로 들어가면 9시간 밀림)
+        sheet.getRange(2, 3, rows.length, 3).setNumberFormat('@');
+        sheet.getRange(2, 1, rows.length, BLOG_HEADERS.length).setValues(rows);
+      }
+    } finally {
+      lock.releaseLock();
+    }
+    return jsonOut_({ ok: true, data: { checkedAt: checkedAt, total: rows.length, counts: counts } });
+  } catch (err) {
+    return jsonOut_({ ok: false, code: 'blogcheck_error', message: String((err && err.message) || err) });
+  }
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    4. 대시보드 데이터 집계 (index.html의 데모 집계와 같은 JSON 모양)
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -628,6 +694,7 @@ function buildDashboard_(days, dateParam) {
     reverse: { date: reverseDate, goal: C.REVERSE_GOAL, done: revDone, items: revItems },
     platforms: { date: platDate, items: platItems, totals: platTotals },
     leads: leads,
+    blogExposure: readBlogExposure_(),
     logCount: logRows.length
   };
 }
@@ -635,6 +702,38 @@ function buildDashboard_(days, dateParam) {
 /* ═══════════════════════════════════════════════════════════════════════════
    5. 시트 읽기 도우미
    ═══════════════════════════════════════════════════════════════════════════ */
+/* 블로그노출 탭 → { checkedAt, total, missing, counts, items:[{title,url,published,status,checkedAt}] } */
+function readBlogExposure_() {
+  var sheet = ensureSheet_(DASHBOARD_CONFIG.BLOG_SHEET, BLOG_HEADERS);
+  var lastRow = sheet.getLastRow();
+  var items = [];
+  var counts = { '정상': 0, '누락의심': 0, '반영중': 0 };
+  var latest = '';
+  var ssTz = '';
+  try { ssTz = sheet.getParent().getSpreadsheetTimeZone(); } catch (tzErr) { ssTz = ''; }
+  if (lastRow >= 2) {
+    var values = sheet.getRange(2, 1, lastRow - 1, BLOG_HEADERS.length).getValues();
+    for (var i = 0; i < values.length; i++) {
+      var r = values[i];
+      var title = blogCellText_(r[0], ssTz);
+      var url = blogCellText_(r[1], ssTz);
+      if (!title && !url) continue;
+      var published = blogCellText_(r[2], ssTz);
+      var status = blogCellText_(r[3], ssTz);
+      var checkedAt = blogCellText_(r[4], ssTz);
+      if (counts[status] !== undefined) counts[status]++;
+      if (checkedAt && checkedAt > latest) latest = checkedAt;
+      items.push({ title: title, url: url, published: published, status: status, checkedAt: checkedAt });
+    }
+  }
+  return { checkedAt: latest, total: items.length, missing: counts['누락의심'], counts: counts, items: items };
+}
+
+function blogCellText_(v, tz) {
+  if (v instanceof Date) return Utilities.formatDate(v, tz || DASHBOARD_CONFIG.TZ, 'yyyy-MM-dd HH:mm');
+  return String(v === null || v === undefined ? '' : v).trim();
+}
+
 function readLogRows_(fromStr, toStr) {
   var sheet = ensureSheet_(DASHBOARD_CONFIG.LOG_SHEET, LOG_HEADERS);
   var lastRow = sheet.getLastRow();
