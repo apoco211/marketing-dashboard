@@ -622,6 +622,125 @@ button.ext-row:hover{background:#f7f8fc;}
   .modal-foot .btn{flex:1 1 0;}
 }
 
+/* ── 블로그 노출 알람 · 정기점검 카드 ─────────────────────────────── */
+.nav-badge, .tab-badge{
+  flex:0 0 auto; min-width:18px; height:18px; padding:0 5px; border-radius:999px;
+  display:inline-grid; place-items:center; font-size:10.5px; font-weight:800; line-height:1;
+  background:var(--red); color:#fff; box-shadow:0 0 0 3px rgba(240,68,56,.22);
+  font-variant-numeric:tabular-nums;
+}
+.nav-badge{margin-left:auto;}
+.nav-badge.warn, .tab-badge.warn{background:var(--amber); box-shadow:0 0 0 3px rgba(245,165,36,.22);}
+.tab-btn{position:relative;}
+.tab-badge{position:absolute; top:3px; left:50%; margin-left:6px;}
+
+.blog-alarm{
+  position:relative; display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  padding:14px 16px 14px 19px; border-radius:18px; border:1px solid var(--line); background:#fff;
+  box-shadow:var(--shadow-sm); min-width:0; overflow:hidden;
+}
+.blog-alarm::before{content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--ba-accent, var(--green));}
+.blog-alarm.danger{--ba-accent:var(--red); --ba-ink:var(--red-ink); --ba-border:#f7b7b0;
+  background:linear-gradient(100deg,#fff5f4 0%,#feeae8 100%); border-color:#f7b7b0; box-shadow:0 10px 26px rgba(240,68,56,.14);}
+.blog-alarm.warn{--ba-accent:var(--amber); --ba-ink:var(--amber-ink); --ba-border:#f4d7a2;
+  background:linear-gradient(100deg,#fffaf0 0%,#fff2da 100%); border-color:#f4d7a2;}
+.blog-alarm.ok{--ba-accent:var(--green); --ba-ink:var(--green-ink); --ba-border:#c4ecd8;
+  background:linear-gradient(100deg,#f3fbf7 0%,#e8f8ef 100%); border-color:#c4ecd8;}
+.ba-main{display:flex; align-items:center; gap:12px; flex:1 1 280px; min-width:0;}
+.ba-ico{
+  width:40px; height:40px; flex:0 0 auto; border-radius:12px; display:grid; place-items:center;
+  font-size:19px; line-height:1; background:#fff; border:1px solid var(--ba-border, var(--line));
+  box-shadow:0 4px 12px rgba(11,16,32,.06);
+}
+.blog-alarm.danger .ba-ico{animation:alarmPulse 1.8s ease-in-out infinite;}
+@keyframes alarmPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(240,68,56,.34);}
+  50%{box-shadow:0 0 0 9px rgba(240,68,56,0);}
+}
+.ba-body{flex:1 1 auto; min-width:0;}
+.ba-body strong{display:block; font-size:14.5px; font-weight:800; letter-spacing:-.02em; color:var(--ba-ink, var(--ink)); line-height:1.35;}
+.ba-body p{font-size:11.5px; color:var(--ba-ink, var(--muted)); opacity:.88; margin-top:3px; line-height:1.5; overflow-wrap:anywhere;}
+.ba-links{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:7px; min-width:0;}
+.ba-chip{
+  display:inline-flex; align-items:center; gap:4px; max-width:100%; padding:4px 10px; border-radius:999px;
+  background:#fff; border:1px solid var(--ba-border, var(--line)); color:var(--ba-ink, var(--ink));
+  font-size:11.5px; font-weight:700; line-height:1.35;
+}
+.ba-chip span{display:inline-block; max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.ba-chip:hover{border-color:var(--ba-accent, var(--brand));}
+.ba-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:0 0 auto; margin-left:auto;}
+.ba-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; height:36px; padding:0 13px; border-radius:11px;
+  border:1px solid transparent; font-size:12px; font-weight:800; white-space:nowrap; cursor:pointer;
+  background:var(--ba-accent, var(--brand)); color:#fff; box-shadow:0 6px 14px rgba(11,16,32,.12);
+  transition:filter .12s ease, transform .08s ease;
+}
+.ba-btn:hover{filter:brightness(1.05);}
+.ba-btn:active{transform:scale(.98);}
+.ba-btn.ghost{background:#fff; color:var(--ba-ink, var(--ink)); border-color:var(--ba-border, var(--line)); box-shadow:none;}
+.ba-btn:focus-visible, .ba-chip:focus-visible{outline:2px solid var(--ba-accent, var(--brand)); outline-offset:2px;}
+.ba-time{font-variant-numeric:tabular-nums; white-space:nowrap;}
+
+.blog-card{display:flex; flex-direction:column; gap:14px;}
+.blog-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+.blog-state{
+  display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px;
+  font-size:11.5px; font-weight:800; white-space:nowrap; background:var(--green-soft); color:var(--green-ink);
+}
+.blog-state.warn{background:var(--amber-soft); color:var(--amber-ink);}
+.blog-state.miss{background:var(--red); color:#fff; box-shadow:0 0 0 4px rgba(240,68,56,.16);}
+.blog-stats{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px;}
+.bs-tile{padding:13px 14px; border-radius:15px; border:1px solid var(--line-2); background:#f7f8fc; min-width:0;}
+.bs-tile span{display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:var(--muted); white-space:nowrap;}
+.bs-tile span i{width:8px; height:8px; border-radius:50%; background:currentColor; display:inline-block; flex:0 0 auto;}
+.bs-tile b{display:block; font-size:25px; font-weight:800; letter-spacing:-.03em; margin-top:4px; line-height:1.1; font-variant-numeric:tabular-nums;}
+.bs-tile small{display:block; font-size:10.5px; color:var(--muted-2); margin-top:2px;}
+.bs-tile.ok{background:var(--green-soft); border-color:#c9eedb;} .bs-tile.ok span, .bs-tile.ok b{color:var(--green-ink);}
+.bs-tile.watch{background:var(--amber-soft); border-color:#f6e0b6;} .bs-tile.watch span, .bs-tile.watch b{color:var(--amber-ink);}
+.bs-tile.miss{background:var(--red-soft); border-color:#f8c4be;} .bs-tile.miss span, .bs-tile.miss b{color:var(--red-ink);}
+.bs-tile.miss.hot{background:linear-gradient(135deg,#f04438,#d92d20); border-color:#d92d20; box-shadow:0 10px 22px rgba(240,68,56,.28);}
+.bs-tile.miss.hot span, .bs-tile.miss.hot b, .bs-tile.miss.hot small{color:#fff;}
+.blog-list{display:flex; flex-direction:column; gap:8px;}
+.blog-row{
+  display:flex; align-items:center; gap:11px; padding:11px 12px; border-radius:14px;
+  background:#f7f8fc; border:1px solid transparent; min-width:0;
+}
+.blog-row.is-watch{background:#fffaf0; border-color:#f6e0b6;}
+.blog-row.is-miss{background:#fff5f4; border-color:#f7b7b0;}
+.blog-badge{flex:0 0 auto; font-size:10.5px; font-weight:800; padding:4px 9px; border-radius:999px; white-space:nowrap; background:#eef0f7; color:var(--muted);}
+.blog-badge.ok{background:var(--green-soft); color:var(--green-ink);}
+.blog-badge.watch{background:var(--amber-soft); color:var(--amber-ink);}
+.blog-badge.miss{background:var(--red); color:#fff;}
+.blog-main{flex:1 1 auto; min-width:0;}
+.blog-title{display:block; font-size:13px; font-weight:700; color:var(--ink); line-height:1.42; overflow-wrap:anywhere; letter-spacing:-.01em;}
+a.blog-title:hover{color:var(--brand-ink); text-decoration:underline; text-underline-offset:2px;}
+.blog-meta{display:block; font-size:10.5px; color:var(--muted-2); margin-top:3px; line-height:1.45;}
+.blog-go{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; padding:5px 9px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; color:var(--brand-ink); font-size:10.5px; font-weight:800; white-space:nowrap;
+}
+.blog-go:hover{border-color:var(--brand);}
+.blog-empty{padding:18px 14px; border-radius:14px; background:#f7f8fc; font-size:12.5px; color:var(--muted); text-align:center; line-height:1.55;}
+.blog-note{padding:10px 12px; border-radius:12px; background:#f7f8fc; font-size:11.5px; color:var(--muted); line-height:1.55;}
+@media (max-width:640px){
+  .blog-alarm{padding:13px 13px 13px 16px; gap:10px;}
+  .ba-main{gap:10px; flex-basis:100%;}
+  .ba-actions{margin-left:0; width:100%;}
+  .ba-actions .ba-btn{flex:1 1 auto;}
+  .ba-chip span{max-width:170px;}
+  .blog-stats{gap:8px;}
+  .bs-tile{padding:11px 10px;}
+  .bs-tile b{font-size:21px;}
+  .blog-row{flex-wrap:wrap; align-items:flex-start;}
+  .blog-main{flex:1 1 180px;}
+  .blog-go{margin-left:auto;}
+}
+
+@media (max-width:400px){
+  .tabbar{padding-left:6px; padding-right:6px; gap:2px;}
+  .tab-btn{font-size:10px; padding:6px 1px; white-space:nowrap; letter-spacing:-.02em;}
+}
+
 /* ── 작은 보조 ────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce){
   *{animation:none !important; transition:none !important;}
@@ -707,6 +826,11 @@ button.ext-row:hover{background:#f7f8fc;}
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 13.2h5M12 10.8v5"/></svg>
         <span>플랫폼 · 실적<span class="nav-sub">크몽 · 숨고 · 당근</span></span>
       </button>
+      <button type="button" class="nav-btn" data-view="blog">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8.4 11.2l1.9 1.9 3.4-3.6"/></svg>
+        <span>블로그 노출<span class="nav-sub">검색 노출 정기점검</span></span>
+        <span class="nav-badge" id="navBadgeBlog" hidden></span>
+      </button>
     </nav>
 
     <div class="side-foot">
@@ -747,6 +871,9 @@ button.ext-row:hover{background:#f7f8fc;}
     </header>
 
     <main class="content" id="content">
+
+      <!-- 블로그 노출 알람 배너: 누락 의심(빨강) · 점검 지연/데이터 없음(주황) · 정상(초록) -->
+      <div id="blogAlarm" class="blog-alarm" role="status" aria-live="polite" hidden></div>
 
       <!-- 실데이터 미연결 빈 상태 -->
       <div id="noData" class="empty-state" hidden>
@@ -962,11 +1089,34 @@ button.ext-row:hover{background:#f7f8fc;}
         </article>
       </section>
 
+      <!-- ⑤ 블로그 노출 -->
+      <section class="view" id="view-blog" data-view="blog" hidden>
+        <div class="view-head">
+          <div>
+            <h2>블로그 검색 노출 정기점검</h2>
+            <p class="view-sub" id="blogSub">—</p>
+          </div>
+        </div>
+
+        <article class="card blog-card" id="blogCard">
+          <div class="blog-head">
+            <div>
+              <h3>최근 30일 블로그 글 노출 상태</h3>
+              <p class="card-sub" id="blogNote">네이버 블로그 검색 노출 자동점검 결과 · 점검 시각 기준</p>
+            </div>
+            <span class="blog-state" id="blogState">—</span>
+          </div>
+          <div class="blog-stats" id="blogStats"></div>
+          <div class="blog-list" id="blogList"></div>
+          <p class="blog-note" id="blogFootNote">정기점검은 공개 RSS와 네이버 블로그 검색을 대조해 ‘정상 · 반영중 · 누락의심’을 판정합니다. 누락의심 글이 생기면 대시보드 최상단에 경고 알람이 뜹니다.</p>
+        </article>
+      </section>
+
     </main>
 
     <footer class="app-foot">
       <span>빌더스튜디오랩 · Builder-a4u 마케팅 대시보드 시안 v1.2</span>
-      <span>데이터: 마스터 시트 <code>퍼널유입로그</code> · <code>외부지표</code> · <code>역방향일지</code> · <code>플랫폼성과</code></span>
+      <span>데이터: 마스터 시트 <code>퍼널유입로그</code> · <code>외부지표</code> · <code>역방향일지</code> · <code>플랫폼성과</code> · <code>블로그노출</code></span>
     </footer>
   </div>
 
@@ -986,6 +1136,11 @@ button.ext-row:hover{background:#f7f8fc;}
     <button type="button" class="tab-btn" data-view="platforms">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 13.2h5M12 10.8v5"/></svg>
       <span>플랫폼</span>
+    </button>
+    <button type="button" class="tab-btn" data-view="blog">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8.4 11.2l1.9 1.9 3.4-3.6"/></svg>
+      <span>블로그노출</span>
+      <span class="tab-badge" id="tabBadgeBlog" hidden></span>
     </button>
   </nav>
 </div>
@@ -1047,6 +1202,8 @@ button.ext-row:hover{background:#f7f8fc;}
     { seq: 10, channel: '블로그', type: '방문 댓글 + 쪽지', slot: '19:04' }
   ];
   var REVERSE_GOAL_BY_CHANNEL = { '지식iN': 4, '블로그': 3, '유튜브': 3 };
+  var BLOG_STALE_HOURS = 48;
+  var BLOG_STATUS_CLASS = { '정상': 'ok', '반영중': 'watch', '누락의심': 'miss' };
 
   /* 플랫폼(크몽 · 숨고 · 당근) 정의 — 지표 구성과 실적 5종 */
   var PLATFORM_DEFS = [
@@ -1107,6 +1264,28 @@ button.ext-row:hover{background:#f7f8fc;}
   function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
   function startOfToday() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
   function endpoint() { return String((window.__MD_ENDPOINT__ || CONFIG.ENDPOINT || '')).trim(); }
+  /* 블로그노출 checkedAt('YYYY-MM-DD HH:mm', Asia/Seoul) → epoch ms (브라우저 시간대와 무관하게 KST로 해석) */
+  function parseKstStamp(s) {
+    var t = String(s == null ? '' : s).trim();
+    if (!t) return null;
+    var m = t.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+    if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 9, +m[5]);
+    var d = new Date(t);
+    return isNaN(d.getTime()) ? null : d.getTime();
+  }
+  function kstToday() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
+  function kstStampLabel(s) {
+    var t = String(s == null ? '' : s).trim();
+    if (!t) return '';
+    var m = t.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+    if (!m) return t.slice(0, 16);
+    var date = m[1] + '-' + m[2] + '-' + m[3];
+    return (date === kstToday() ? '' : m[2] + '/' + m[3] + ' ') + m[4] + ':' + m[5];
+  }
+  function safeUrl(u) {
+    var s = String(u == null ? '' : u).trim();
+    return /^https?:\/\//i.test(s) ? s : '';
+  }
   function srcLabel(src) { if (!src) return '직접 유입'; return SRC_LABELS[src] || src; }
   function srcGroup(src) {
     if (!src) return 'etc';
@@ -1560,6 +1739,17 @@ button.ext-row:hover{background:#f7f8fc;}
     applyOverrides(demoRawCache);
     return demoRawCache;
   }
+  /* 데모용 블로그 노출 점검 결과 (전부 정상) */
+  function demoBlogExposure() {
+    var now = new Date();
+    var stamp = ymd(startOfToday()) + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+    var items = [
+      { title: '[당신의 진심을 팬으로 · 팬덤링크 ①] 당신은 손님에게 무엇을 주고 싶습니까?', url: 'https://blog.naver.com/apoco21/224522817130', published: '2026-12-19 14:53', status: '정상', checkedAt: stamp },
+      { title: '앱 외주 무료 선시안, 결제 전에 봐야 하는 이유', url: 'https://blog.naver.com/apoco21/224518092346', published: '2026-12-16 03:10', status: '정상', checkedAt: stamp },
+      { title: '폰으로 앱 만들기, 택시 운전대 옆에서 시작했습니다', url: 'https://blog.naver.com/apoco21/224515082829', published: '2026-12-14 06:14', status: '정상', checkedAt: stamp }
+    ];
+    return { checkedAt: stamp, total: items.length, missing: 0, counts: { '정상': items.length, '반영중': 0, '누락의심': 0 }, items: items };
+  }
 
   /* ── 집계 (데모) ──────────────────────────────────────────────────── */
   function dateOfTs(ts) { var d = new Date(ts); return isNaN(d.getTime()) ? '' : ymd(d); }
@@ -1671,7 +1861,58 @@ button.ext-row:hover{background:#f7f8fc;}
       leads: leadRows.slice(0, 6).map(function (l) {
         return { time: mdLabel(dateOfTs(l.ts)) + ' ' + hhmm(l.ts), name: l.name, product: l.product, status: l.status, src: l.src, channelLabel: srcLabel(l.src) };
       }),
+      blogExposure: demoBlogExposure(),
       logCount: raw.events.length
+    };
+  }
+
+  /* ── 블로그 노출 데이터 정규화 ─────────────────────────────────────
+     Apps Script v9 data.blogExposure → { checkedAt, total, missing, counts, items, level, stale, ageHours, noData }
+     level: danger(누락의심 > 0) · warn(점검 지연 48시간↑ / 점검 데이터 없음) · ok(정상) */
+  function normalizeBlogExposure(be) {
+    be = be || {};
+    var rawItems = Array.isArray(be.items) ? be.items : [];
+    var items = rawItems.map(function (it) {
+      it = it || {};
+      return {
+        title: String(it.title == null ? '' : it.title).trim(),
+        url: safeUrl(it.url),
+        published: String(it.published == null ? '' : it.published).trim(),
+        status: String(it.status == null ? '' : it.status).trim(),
+        checkedAt: String(it.checkedAt == null ? '' : it.checkedAt).trim()
+      };
+    }).filter(function (it) { return it.title || it.url; });
+    function cnt(v) {
+      if (v === '' || v === null || v === undefined) return null;
+      var n = Number(v);
+      return isFinite(n) && n >= 0 ? Math.round(n) : null;
+    }
+    var c = be.counts || {};
+    var counts = { '정상': cnt(c['정상']), '반영중': cnt(c['반영중']), '누락의심': cnt(c['누락의심']) };
+    var missingFromItems = 0;
+    items.forEach(function (it) {
+      if (it.status === '누락의심') missingFromItems++;
+    });
+    if (counts['정상'] === null || counts['반영중'] === null || counts['누락의심'] === null) {
+      var derived = { '정상': 0, '반영중': 0, '누락의심': 0 };
+      items.forEach(function (it) { if (derived[it.status] !== undefined) derived[it.status]++; });
+      ['정상', '반영중', '누락의심'].forEach(function (k) { if (counts[k] === null) counts[k] = derived[k]; });
+    }
+    var missingServer = cnt(be.missing);
+    var missing = (missingServer === null ? 0 : missingServer);
+    if (missingFromItems > missing) missing = missingFromItems;
+    if (counts['누락의심'] < missing) counts['누락의심'] = missing;
+    var total = cnt(be.total);
+    if (total === null || (items.length > total)) total = items.length > (total || 0) ? items.length : (total || 0);
+    var checkedAt = String(be.checkedAt == null ? '' : be.checkedAt).trim();
+    var checkedMs = parseKstStamp(checkedAt);
+    var ageHours = checkedMs == null ? null : (Date.now() - checkedMs) / 3600000;
+    var noData = items.length === 0 && !total;
+    var stale = !noData && (checkedMs == null || ageHours > BLOG_STALE_HOURS);
+    return {
+      checkedAt: checkedAt, checkedMs: checkedMs, ageHours: ageHours, stale: stale, noData: noData,
+      total: total, missing: missing, counts: counts, items: items,
+      level: missing > 0 ? 'danger' : (noData || stale ? 'warn' : 'ok')
     };
   }
 
@@ -1720,7 +1961,7 @@ button.ext-row:hover{background:#f7f8fc;}
     var hasData = !!data;
     $('#noData').hidden = hasData;
     if (!hasData) renderNoDataState();
-    ['overview', 'channels', 'reverse', 'platforms'].forEach(function (v) {
+    ['overview', 'channels', 'reverse', 'platforms', 'blog'].forEach(function (v) {
       var sec = $('#view-' + v);
       sec.hidden = !hasData || state.view !== v;
     });
@@ -1735,6 +1976,9 @@ button.ext-row:hover{background:#f7f8fc;}
 
     if (!hasData) {
       $('#sideSync').innerHTML = '실데이터 미연결<br>데모 데이터를 켜서 시안을 볼 수 있습니다';
+      var alarmEl = $('#blogAlarm');
+      if (alarmEl) { alarmEl.hidden = true; alarmEl.innerHTML = ''; }
+      setBlogBadges('', '');
       return;
     }
     var p = data.period || {};
@@ -1748,6 +1992,7 @@ button.ext-row:hover{background:#f7f8fc;}
     renderChannels(data);
     renderReverse(data);
     renderPlatforms(data);
+    renderBlog(data);
 
     $('#sideSync').innerHTML = (state.demo || data.source === 'demo')
       ? '데모 샘플 데이터<br>마지막 갱신 ' + updated
@@ -2035,6 +2280,132 @@ button.ext-row:hover{background:#f7f8fc;}
         '<td data-label="진단 메모" class="pf-memo-cell" style="text-align:left;white-space:normal;max-width:300px;font-weight:500;color:var(--muted);">' + esc(it.memo || '—') + '</td>' +
         '</tr>';
     }).join('');
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     블로그 노출 알람 배너 · 정기점검 카드
+     ════════════════════════════════════════════════════════════════════ */
+  function blogStatusCls(st) { return BLOG_STATUS_CLASS[st] || ''; }
+  function blogAgeLabel(be) {
+    if (!be || be.ageHours == null) return '점검 시각 확인 불가';
+    var h = be.ageHours;
+    if (h < 1) return Math.max(1, Math.round(Math.max(0, h) * 60)) + '분 전';
+    if (h < 48) return Math.round(h) + '시간 전';
+    return Math.round(h / 24) + '일 전';
+  }
+  function setBlogBadges(text, cls) {
+    ['#navBadgeBlog', '#tabBadgeBlog'].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      el.hidden = !text;
+      el.textContent = text || '';
+      el.classList.toggle('warn', cls === 'warn');
+      if (text) el.setAttribute('aria-label', cls === 'warn' ? '블로그 노출 점검 확인 필요' : '블로그 노출 누락 의심 ' + text + '건');
+      else el.removeAttribute('aria-label');
+    });
+  }
+  function renderBlog(data) {
+    var be = normalizeBlogExposure(data.blogExposure || null);
+    var lvl = be.level;
+    var stamp = kstStampLabel(be.checkedAt) || '점검 시각 없음';
+    var alarm = $('#blogAlarm');
+    var alarmHtml = '';
+
+    if (lvl === 'danger') {
+      var missItems = be.items.filter(function (it) { return it.status === '누락의심'; });
+      var chips = missItems.slice(0, 4).map(function (it) {
+        var label = it.title || it.url || '제목 없음';
+        return it.url
+          ? '<a class="ba-chip" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(label) + '"><span>' + esc(label) + '</span> ↗</a>'
+          : '<span class="ba-chip"><span>' + esc(label) + '</span></span>';
+      }).join('');
+      if (missItems.length > 4) chips += '<span class="ba-chip">+' + (missItems.length - 4) + '건</span>';
+      var sub = '최근 점검 ' + esc(stamp) + ' · 누락 의심 글 ' + num(be.missing) + '건이 검색에서 확인되지 않았습니다';
+      if (be.stale) sub += ' · ⚠️ 점검 지연 (' + esc(blogAgeLabel(be)) + ')';
+      alarmHtml = '<div class="ba-main">' +
+        '<span class="ba-ico" aria-hidden="true">🚨</span>' +
+        '<div class="ba-body"><strong>블로그 검색 누락 의심 ' + num(be.missing) + '건 발견 — 확인 필요</strong>' +
+        '<p>' + sub + '</p>' +
+        (chips ? '<div class="ba-links">' + chips + '</div>' : '') +
+        '</div></div>' +
+        '<div class="ba-actions"><button type="button" class="ba-btn" data-jump="blog">누락 글 확인하기 →</button></div>';
+      alarm.className = 'blog-alarm danger';
+    } else if (lvl === 'warn') {
+      var wTitle, wDesc;
+      if (be.noData) {
+        wTitle = be.checkedAt ? '블로그 노출 점검 결과가 비어 있습니다 — 확인 필요' : '블로그 노출 점검 기록이 없습니다 — 정기점검 필요';
+        wDesc = be.checkedAt
+          ? '최근 점검 ' + esc(stamp) + ' · 점검된 블로그 글이 0편입니다'
+          : '정기점검이 아직 실행되지 않았거나 점검 데이터를 받지 못했습니다 · 블로그 노출 카드에서 상태를 확인해 주세요';
+      } else {
+        wTitle = '블로그 노출 정기점검이 ' + Math.round(be.ageHours) + '시간째 갱신되지 않았습니다 — 점검 지연';
+        wDesc = '마지막 점검 ' + esc(stamp) + ' (' + esc(blogAgeLabel(be)) + ') · ' + BLOG_STALE_HOURS + '시간이 지나면 점검 지연으로 알립니다';
+      }
+      alarmHtml = '<div class="ba-main">' +
+        '<span class="ba-ico" aria-hidden="true">⚠️</span>' +
+        '<div class="ba-body"><strong>' + esc(wTitle) + '</strong><p>' + wDesc + '</p></div></div>' +
+        '<div class="ba-actions"><button type="button" class="ba-btn" data-jump="blog">블로그 노출 보기 →</button></div>';
+      alarm.className = 'blog-alarm warn';
+    } else {
+      var okMsg = '최근 30일 블로그 ' + num(be.total) + '편 ' +
+        (be.counts['반영중'] ? '누락 없음 (반영중 ' + num(be.counts['반영중']) + '편)' : '모두 정상 노출');
+      alarmHtml = '<div class="ba-main">' +
+        '<span class="ba-ico" aria-hidden="true">✅</span>' +
+        '<div class="ba-body"><strong>' + esc(okMsg) + ' <span class="ba-time">· 최근 점검 ' + esc(stamp) + '</span></strong></div></div>' +
+        '<div class="ba-actions"><button type="button" class="ba-btn ghost" data-jump="blog">상세 보기 →</button></div>';
+      alarm.className = 'blog-alarm ok';
+    }
+    alarm.innerHTML = alarmHtml;
+    alarm.hidden = false;
+
+    // 탭·카드 빨간 배지 (누락 = 빨강 숫자 / 지연·데이터 없음 = 주황 !)
+    if (lvl === 'danger') setBlogBadges(be.missing > 99 ? '99+' : String(be.missing), '');
+    else if (lvl === 'warn') setBlogBadges('!', 'warn');
+    else setBlogBadges('', '');
+
+    // 블로그 노출 카드
+    $('#blogSub').textContent = '최근 30일 블로그 ' + num(be.total) + '편 · 최근 점검 ' + stamp + (be.stale ? ' · 점검 지연 (' + blogAgeLabel(be) + ')' : '');
+    var stateEl = $('#blogState');
+    if (lvl === 'danger') { stateEl.className = 'blog-state miss'; stateEl.textContent = '🚨 누락 의심 ' + num(be.missing) + '건'; }
+    else if (lvl === 'warn') { stateEl.className = 'blog-state warn'; stateEl.textContent = '⚠️ ' + (be.noData ? '점검 기록 없음' : '점검 지연'); }
+    else { stateEl.className = 'blog-state'; stateEl.textContent = '✅ 정상 · ' + stamp; }
+    $('#blogNote').textContent = be.checkedAt
+      ? '네이버 블로그 검색 노출 자동점검 결과 · 최근 점검 ' + be.checkedAt + (be.stale ? ' (' + blogAgeLabel(be) + ')' : '')
+      : '네이버 블로그 검색 노출 자동점검 결과 · 점검 기록 없음';
+
+    var tiles = [
+      { key: '정상', cls: 'ok', sub: '검색 노출 확인', val: be.counts['정상'] },
+      { key: '반영중', cls: 'watch', sub: '발행 후 반영 대기', val: be.counts['반영중'] },
+      { key: '누락의심', cls: 'miss' + (be.missing > 0 ? ' hot' : ''), sub: be.missing > 0 ? '확인 필요' : '누락 없음', val: be.missing }
+    ];
+    $('#blogStats').innerHTML = tiles.map(function (t) {
+      return '<div class="bs-tile ' + t.cls + '"><span><i></i>' + esc(t.key) + '</span><b>' + num(t.val) + '</b><small>' + esc(t.sub) + '</small></div>';
+    }).join('');
+
+    if (!be.items.length) {
+      $('#blogList').innerHTML = '<div class="blog-empty">' + (be.noData
+        ? '아직 블로그 노출 점검 기록이 없습니다.<br>정기점검이 실행되면 최근 글 목록과 상태가 여기에 표시됩니다.'
+        : '점검된 블로그 글이 없습니다.') + '</div>';
+    } else {
+      $('#blogList').innerHTML = be.items.map(function (it) {
+        var cls = blogStatusCls(it.status);
+        var title = it.title || '제목 없음';
+        var titleHtml = it.url
+          ? '<a class="blog-title" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(title) + '</a>'
+          : '<span class="blog-title">' + esc(title) + '</span>';
+        var meta = [];
+        if (it.published) meta.push('발행 ' + esc(it.published));
+        if (it.checkedAt) meta.push('최근 점검 ' + esc(it.checkedAt));
+        var go = it.url
+          ? '<a class="blog-go" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(title) + ' 글 열기">글 열기 ↗</a>'
+          : '';
+        return '<div class="blog-row' + (cls ? ' is-' + cls : '') + '">' +
+          '<span class="blog-badge ' + cls + '">' + esc(it.status || '상태 미상') + '</span>' +
+          '<div class="blog-main">' + titleHtml +
+            (meta.length ? '<span class="blog-meta">' + meta.join(' · ') + '</span>' : '') +
+          '</div>' + go + '</div>';
+      }).join('');
+    }
   }
 
   function mergedReverseItems(rev) {
@@ -2563,6 +2934,14 @@ button.ext-row:hover{background:#f7f8fc;}
     });
     $('#lockBtn').addEventListener('click', lockApp);
 
+    // 블로그 노출 알람 배너 → 해당 섹션으로 점프 (글 링크 클릭은 그대로 열기)
+    $('#blogAlarm').addEventListener('click', function (e) {
+      var j = e.target.closest('[data-jump]');
+      if (!j) return;
+      var v = j.getAttribute('data-jump');
+      if (v) setView(v);
+    });
+
     // 역방향 상태 버튼 (위임)
     $('#reverseList').addEventListener('click', function (e) {
       var btn = e.target.closest('.rev-status'); if (!btn) return;
@@ -2627,7 +3006,7 @@ button.ext-row:hover{background:#f7f8fc;}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
   // 테스트/디버그용 (외부에서 상태 확인)
-  window.__mdDebug = { state: state, config: CONFIG, aggregateDemo: aggregateDemo, platformTotals: platformTotals, buildPlatformItems: buildPlatformItems };
+  window.__mdDebug = { state: state, config: CONFIG, aggregateDemo: aggregateDemo, platformTotals: platformTotals, buildPlatformItems: buildPlatformItems, normalizeBlogExposure: normalizeBlogExposure };
 })();
 </script>
 <script>
