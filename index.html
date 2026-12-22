@@ -736,9 +736,131 @@ a.blog-title:hover{color:var(--brand-ink); text-decoration:underline; text-under
   .blog-go{margin-left:auto;}
 }
 
+/* ── 📅 실행 플래너 (GitHub 실시간 · 콘텐츠플랜) ──────────────────── */
+.plan-source{
+  display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px;
+  font-size:11.5px; font-weight:800; white-space:nowrap;
+  background:var(--green-soft); color:var(--green-ink);
+}
+.plan-source::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor;}
+.plan-source.snap{background:var(--amber-soft); color:var(--amber-ink);}
+.auto-note{
+  display:flex; align-items:flex-start; gap:8px; padding:10px 13px; border-radius:14px;
+  background:var(--brand-soft); border:1px solid rgba(109,94,252,.24);
+  font-size:12px; font-weight:700; color:var(--brand-ink); line-height:1.5; min-width:0;
+  overflow-wrap:anywhere;
+}
+.auto-note .an-ico{flex:0 0 auto; line-height:1.4;}
+
+.gh-card{display:flex; flex-direction:column; gap:13px;}
+.gh-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+.gh-head .btn-sm{flex:0 0 auto;}
+.gh-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px;}
+.gh-repo{
+  display:flex; flex-direction:column; gap:9px; padding:13px 13px 12px; border-radius:15px;
+  background:#f7f8fc; border:1px solid var(--line-2); min-width:0;
+}
+.gh-repo.err{background:#fff5f4; border-color:#f7b7b0;}
+.gh-repo-head{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+.gh-repo-name{font-size:13px; font-weight:800; color:var(--ink); text-decoration:none; overflow-wrap:anywhere;}
+a.gh-repo-name:hover{color:var(--brand-ink); text-decoration:underline; text-underline-offset:2px;}
+.gh-pr-count{
+  display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px; white-space:nowrap;
+  font-size:10.5px; font-weight:800; background:var(--green-soft); color:var(--green-ink);
+}
+.gh-pr-count.has{background:var(--brand); color:#fff; box-shadow:0 4px 10px rgba(109,94,252,.3);}
+.gh-open-list{display:flex; flex-direction:column; gap:4px; min-width:0;}
+.gh-pr{
+  display:flex; align-items:baseline; gap:6px; padding:5px 8px; border-radius:9px; background:#fff;
+  border:1px solid var(--line); font-size:11.5px; font-weight:600; color:var(--ink); line-height:1.4; min-width:0;
+}
+.gh-pr b{flex:0 0 auto; color:var(--brand-ink); font-weight:800;}
+.gh-pr span{min-width:0; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow-wrap:anywhere;}
+a.gh-pr:hover{border-color:var(--brand);}
+.gh-empty{font-size:11px; color:var(--muted-2); font-weight:600; padding:2px 1px;}
+.gh-commit{display:flex; flex-direction:column; gap:2px; min-width:0; padding-top:7px; border-top:1px dashed var(--line);}
+.gh-commit small{font-size:10px; font-weight:800; letter-spacing:.02em; color:var(--muted-2);}
+.gh-commit a{font-size:11.5px; font-weight:700; color:var(--ink); line-height:1.4; text-decoration:none; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+.gh-commit a:hover{color:var(--brand-ink); text-decoration:underline;}
+.gh-commit-time{font-size:10.5px; color:var(--muted-2); font-variant-numeric:tabular-nums;}
+.gh-repo-foot{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:auto;}
+.gh-pages-chip{display:inline-flex; align-items:center; gap:5px; padding:3px 8px; border-radius:999px; font-size:10.5px; font-weight:800; white-space:nowrap; background:#eef0f7; color:var(--muted);}
+.gh-pages-chip i{width:6px; height:6px; border-radius:50%; background:currentColor; display:inline-block;}
+.gh-pages-chip.ok{background:var(--green-soft); color:var(--green-ink);}
+.gh-pages-chip.warn{background:var(--amber-soft); color:var(--amber-ink);}
+.gh-pages-chip.err{background:var(--red-soft); color:var(--red-ink);}
+.gh-site-link{font-size:10.5px; font-weight:800; color:var(--brand-ink); white-space:nowrap;}
+.gh-site-link:hover{text-decoration:underline;}
+.gh-repo-err{font-size:11.5px; color:var(--red-ink); line-height:1.5; overflow-wrap:anywhere;}
+.gh-private{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 12px; border-radius:13px;
+  background:#fbfcff; border:1px dashed var(--line); font-size:11.5px; color:var(--muted); min-width:0;
+}
+.gh-private-id{display:flex; align-items:center; gap:6px; min-width:0; color:var(--ink); font-weight:700;}
+.gh-priv-tag{font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; background:#eef0f7; color:var(--muted); white-space:nowrap;}
+.gh-private-status{display:flex; align-items:center; gap:7px; flex-wrap:wrap; min-width:0; overflow-wrap:anywhere;}
+.gh-private-note{margin-left:auto; font-size:10.5px; color:var(--muted-2); white-space:normal; overflow-wrap:anywhere;}
+.gh-note{font-size:10.5px; color:var(--muted-2); line-height:1.5; overflow-wrap:anywhere;}
+.gh-note.err{color:var(--red-ink); font-weight:700;}
+
+.planner-card{display:flex; flex-direction:column; gap:12px;}
+.planner-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+.plan-chips{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+.plan-chip{
+  border:1px solid var(--line); background:#fff; color:var(--muted); padding:7px 12px; border-radius:999px;
+  font-size:11.5px; font-weight:800; white-space:nowrap; transition:background .12s ease, color .12s ease, border-color .12s ease;
+}
+.plan-chip:hover{border-color:var(--brand); color:var(--brand-ink);}
+.plan-chip.active{background:var(--brand); border-color:var(--brand); color:#fff; box-shadow:0 6px 14px rgba(109,94,252,.25);}
+.plan-groups{display:flex; flex-direction:column; gap:14px;}
+.plan-group{display:flex; flex-direction:column; gap:8px;}
+.plan-group-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:2px 2px 0;}
+.plan-group-head span:first-child{font-size:12.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink);}
+.plan-group-count{font-size:10.5px; font-weight:800; color:var(--muted-2); background:#f1f3f9; padding:2px 8px; border-radius:999px; white-space:nowrap;}
+.plan-rows{display:flex; flex-direction:column; gap:6px;}
+.plan-row{
+  display:grid; grid-template-columns:48px minmax(0,1fr) auto; align-items:start; gap:4px 10px;
+  padding:10px 12px; border-radius:13px; background:#f7f8fc; border:1px solid transparent; min-width:0;
+}
+.plan-row.is-done{background:#f3fbf7; border-color:#d9f2e5;}
+.plan-row.is-doing{background:#f5f4ff; border-color:#dcd7ff;}
+.plan-row.is-wait{background:#fff8ec; border-color:#f8e3bb;}
+.plan-row.is-later{background:#f2f7ff; border-color:#d6e5fb;}
+.plan-row.is-hold{background:#f4f5fa; border-color:var(--line);}
+.plan-id{font-size:10.5px; font-weight:800; color:var(--muted-2); padding-top:2px; font-variant-numeric:tabular-nums; white-space:nowrap;}
+.plan-main{min-width:0; display:flex; flex-direction:column; gap:3px;}
+.plan-title-row{display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0;}
+.plan-title{font-size:12.5px; font-weight:800; color:var(--ink); line-height:1.4; letter-spacing:-.01em; overflow-wrap:anywhere;}
+.plan-cat{font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; background:#eef0f7; color:var(--muted); white-space:nowrap;}
+.plan-note{font-size:11.5px; color:var(--muted); line-height:1.45; overflow-wrap:anywhere;}
+.plan-meta{display:flex; align-items:center; gap:4px 10px; flex-wrap:wrap; font-size:10.5px; color:var(--muted-2);}
+.plan-meta-item b{color:var(--muted); font-weight:700;}
+.plan-link{color:var(--brand-ink); font-weight:800; text-decoration:none; white-space:nowrap;}
+.plan-link:hover{text-decoration:underline; text-underline-offset:2px;}
+.plan-status{
+  flex:0 0 auto; font-size:10.5px; font-weight:800; padding:4px 9px; border-radius:999px; white-space:nowrap;
+  background:#eef0f7; color:var(--muted);
+}
+.plan-status.done{background:var(--green-soft); color:var(--green-ink);}
+.plan-status.doing{background:var(--brand); color:#fff;}
+.plan-status.wait{background:var(--amber-soft); color:var(--amber-ink);}
+.plan-status.later{background:var(--sky-soft); color:#1d4ed8;}
+.plan-status.hold{background:#e7e9f1; color:var(--muted);}
+.plan-empty{padding:18px 14px; border-radius:14px; background:#f7f8fc; font-size:12.5px; color:var(--muted); text-align:center; line-height:1.55;}
+
+@media (max-width:1080px){
+  .gh-grid{grid-template-columns:minmax(0,1fr);}
+}
+@media (max-width:640px){
+  .gh-repo{padding:12px;}
+  .gh-private{padding:10px 11px;}
+  .gh-private-note{margin-left:0;}
+  .plan-row{grid-template-columns:40px minmax(0,1fr) auto; padding:10px 10px 9px; gap:4px 7px;}
+  .plan-chip{padding:6px 10px; font-size:11px;}
+}
 @media (max-width:400px){
   .tabbar{padding-left:6px; padding-right:6px; gap:2px;}
-  .tab-btn{font-size:10px; padding:6px 1px; white-space:nowrap; letter-spacing:-.02em;}
+  .tab-btn{font-size:9.5px; padding:6px 1px; white-space:nowrap; letter-spacing:-.03em; min-width:0;}
 }
 
 /* ── 작은 보조 ────────────────────────────────────────────────────── */
@@ -830,6 +952,10 @@ a.blog-title:hover{color:var(--brand-ink); text-decoration:underline; text-under
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8.4 11.2l1.9 1.9 3.4-3.6"/></svg>
         <span>블로그 노출<span class="nav-sub">검색 노출 정기점검</span></span>
         <span class="nav-badge" id="navBadgeBlog" hidden></span>
+      </button>
+      <button type="button" class="nav-btn" data-view="planner">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M8 14h4M8 17.5h7"/></svg>
+        <span>실행 플래너<span class="nav-sub">GitHub PR·배포 · 콘텐츠플랜</span></span>
       </button>
     </nav>
 
@@ -1112,11 +1238,53 @@ a.blog-title:hover{color:var(--brand-ink); text-decoration:underline; text-under
         </article>
       </section>
 
+      <!-- ⑥ 실행 플래너 (GitHub 실시간 PR·배포 · 마스터 시트 콘텐츠플랜) -->
+      <section class="view" id="view-planner" data-view="planner" hidden>
+        <div class="view-head">
+          <div>
+            <h2>📅 실행 플래너</h2>
+            <p class="view-sub" id="plannerSub">—</p>
+          </div>
+        </div>
+
+        <div class="auto-note" id="plannerAutoNote" role="note"><span class="an-ico" aria-hidden="true">⚡</span><span>PR·배포는 열릴 때 자동 조회 · 블로그/스레드/숨고는 작업 완료 시 시트 자동 갱신 · 블로그 최종 발행은 매일 10:00 노출 점검으로 자동 반영</span></div>
+
+        <article class="card gh-card" id="ghCard">
+          <div class="gh-head">
+            <div>
+              <h3>GitHub 실시간 PR · 배포 현황</h3>
+              <p class="card-sub" id="ghSub">공개 저장소 3곳 · api.github.com 직접 조회 (0토큰)</p>
+            </div>
+            <button type="button" class="btn btn-sm" id="ghRefreshBtn">다시 확인</button>
+          </div>
+          <div class="gh-grid" id="ghGrid"></div>
+          <div id="ghPrivate" class="gh-private"></div>
+          <p class="gh-note" id="ghNote"></p>
+        </article>
+
+        <article class="card planner-card" id="plannerCard">
+          <div class="planner-head">
+            <div>
+              <h3>콘텐츠플랜 — 오늘 할 일</h3>
+              <p class="card-sub" id="plannerNote">—</p>
+            </div>
+            <span class="plan-source snap" id="planSourceBadge">—</span>
+          </div>
+          <div class="plan-chips" id="planChips" role="tablist" aria-label="상태 필터">
+            <button type="button" class="plan-chip active" data-filter="all" role="tab" aria-selected="true">전체</button>
+            <button type="button" class="plan-chip" data-filter="active" role="tab" aria-selected="false">진행중·대기</button>
+            <button type="button" class="plan-chip" data-filter="done" role="tab" aria-selected="false">완료</button>
+            <button type="button" class="plan-chip" data-filter="later" role="tab" aria-selected="false">예정·보류</button>
+          </div>
+          <div class="plan-groups" id="planGroups"></div>
+        </article>
+      </section>
+
     </main>
 
     <footer class="app-foot">
       <span>빌더스튜디오랩 · Builder-a4u 마케팅 대시보드 시안 v1.2</span>
-      <span>데이터: 마스터 시트 <code>퍼널유입로그</code> · <code>외부지표</code> · <code>역방향일지</code> · <code>플랫폼성과</code> · <code>블로그노출</code></span>
+      <span>데이터: 마스터 시트 <code>퍼널유입로그</code> · <code>외부지표</code> · <code>역방향일지</code> · <code>플랫폼성과</code> · <code>블로그노출</code> · <code>콘텐츠플랜</code></span>
     </footer>
   </div>
 
@@ -1141,6 +1309,10 @@ a.blog-title:hover{color:var(--brand-ink); text-decoration:underline; text-under
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8.4 11.2l1.9 1.9 3.4-3.6"/></svg>
       <span>블로그노출</span>
       <span class="tab-badge" id="tabBadgeBlog" hidden></span>
+    </button>
+    <button type="button" class="tab-btn" data-view="planner">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M8 14h4M8 17.5h7"/></svg>
+      <span>플래너</span>
     </button>
   </nav>
 </div>
@@ -1205,6 +1377,44 @@ a.blog-title:hover{color:var(--brand-ink); text-decoration:underline; text-under
   var BLOG_STALE_HOURS = 48;
   var BLOG_STATUS_CLASS = { '정상': 'ok', '반영중': 'watch', '누락의심': 'miss' };
 
+  /* 실행 플래너 — 마스터 시트 `콘텐츠플랜` 스냅샷(2026-12-22 18:37 KST).
+     Apps Script가 data.contentPlan을 내려주기 전(또는 데모 모드)에는 이 스냅샷이 폴백으로 표시된다. */
+  var CONTENT_PLAN_SNAPSHOT_AT = '2026-12-22 18:37';
+  var CONTENT_PLAN_SNAPSHOT = [
+    { id: 'CP-01', category: '마케팅 아카이브', title: 'marketing-archive PR #12~#18', status: '완료', owner: '전2', updatedAt: '2026-12-22 18:37', link: 'https://github.com/apoco211/marketing-archive', note: '라이브 sw.js v17' },
+    { id: 'CP-02', category: '스킬·문서', title: '스킬 문서 6종 저장', status: '완료', owner: '피클', updatedAt: '2026-12-22 18:37', link: '', note: '제안서·FAQ·당근·클립·영상·threads-checklist' },
+    { id: 'CP-03', category: '블로그', title: '[팬덤링크 ②] 블로그 임시저장', status: '대기', owner: '대표님', updatedAt: '2026-12-22 18:37', link: '', note: '아이폰 앱 최종 발행 클릭 대기 · 발행 후 ①번 목차 역갱신' },
+    { id: 'CP-04', category: '영상', title: '[팬덤링크 ②] 롱폼·숏폼 대본', status: '완료', owner: '뮤즈·전2', updatedAt: '2026-12-22 18:37', link: '', note: 'MP4 렌더 승인 대기' },
+    { id: 'CP-05', category: '전사·자료', title: '브루 45초 신규 전사(v77_00)', status: '완료', owner: '전2', updatedAt: '2026-12-22 18:37', link: '', note: '' },
+    { id: 'CP-06', category: '분석', title: '가나수 비암호 11건 뮤즈 분석', status: '완료', owner: '뮤즈', updatedAt: '2026-12-22 18:37', link: '', note: '아카이브 PR #19 반영 여부 대기' },
+    { id: 'CP-07', category: '스레드', title: '스레드 미발행 큐(#5·#11·#7·#8·#12)', status: '보류', owner: '전2', updatedAt: '2026-12-22 18:37', link: '', note: '전2 PAUSE 완료 · 재작성 대기' },
+    { id: 'CP-08', category: '스레드', title: '스레드 #9(DhPgvFOIBQV) 삭제', status: '대기', owner: '전2', updatedAt: '2026-12-22 18:37', link: '', note: '전2 확인 대기 / 폰 직접 삭제 가능' },
+    { id: 'CP-09', category: '인스타 DM', title: '인스타 DM 워밍업 5일차', status: '완료', owner: '전2', updatedAt: '2026-12-22 18:37', link: '', note: '5/5 마감 · 경고 0 · 대기 88곳' },
+    { id: 'CP-10', category: '도구', title: 'marketing-setup-wizard', status: '완료', owner: '전2', updatedAt: '2026-12-22 18:37', link: '', note: 'Private · Cloudflare 401 WIZARD_PASS 잠금 완료' },
+    { id: 'CP-11', category: '수다택시K', title: '수다택시K PR #7 (v8.17.11)', status: '완료', owner: '전2', updatedAt: '2026-12-22 18:37', link: 'https://github.com/apoco211/sudataxi-k', note: 'DJ박스 유튜브 링크 · 양쪽 라이브 배포 완료' },
+    { id: 'CP-12', category: '역방향', title: '역방향 지식iN 4번(496425598)', status: '완료', owner: '전2', updatedAt: '2026-12-22 18:37', link: '', note: '17:49 등록' },
+    { id: 'CP-13', category: '역방향', title: '역방향 블로그 3번(poohje106)', status: '예정', owner: '전2', updatedAt: '2026-12-22 18:37', link: '', note: '19:04 예정' },
+    { id: 'CP-14', category: '숨고', title: '숨고 대기 방 6명 / 보유 7,960캐시', status: '진행중', owner: '피클', updatedAt: '2026-12-22 18:37', link: '', note: '페이백 예정 6,112' },
+    { id: 'CP-15', category: '크몽', title: '크몽 #945921 (팬덤링크)', status: '진행중', owner: '피클', updatedAt: '2026-12-22 18:37', link: '', note: '판매중 · FAQ 보강 대기' }
+  ];
+  var PLAN_STATUS_ORDER = ['완료', '진행중', '대기', '보류', '예정'];
+  /* 그룹 표시 순서: ⏳ 대기·진행 중 → 📅 예정·보류 → ✅ 완료·라이브 */
+  var PLAN_GROUPS = [
+    { key: 'doing', label: '⏳ 대기 · 진행 중', statuses: ['진행중', '대기'] },
+    { key: 'later', label: '📅 예정 · 보류', statuses: ['예정', '보류'] },
+    { key: 'done', label: '✅ 완료 · 라이브', statuses: ['완료'] }
+  ];
+  var PLAN_FILTER_GROUPS = { all: ['doing', 'later', 'done'], active: ['doing'], done: ['done'], later: ['later'] };
+  /* GitHub 실시간 PR·배포 카드 — 공개 저장소 3곳 (marketing-setup-wizard는 Private → 시트 상태 줄로 표시) */
+  var GH_OWNER = 'apoco211';
+  var GH_REPOS = [
+    { repo: 'marketing-archive', label: '마케팅 아카이브' },
+    { repo: 'marketing-dashboard', label: '마케팅 대시보드' },
+    { repo: 'sudataxi-k', label: '수다택시K' }
+  ];
+  var GH_TTL_MS = 300000;
+  var ghState = { status: 'idle', fetchedAt: 0, error: '', repos: {}, rateRemaining: null, rateReset: null };
+
   /* 플랫폼(크몽 · 숨고 · 당근) 정의 — 지표 구성과 실적 5종 */
   var PLATFORM_DEFS = [
     { key: 'kmong', label: '크몽', mark: '크', kind: 'products', statusDefault: '운영 중',
@@ -1233,7 +1443,7 @@ a.blog-title:hover{color:var(--brand-ink); text-decoration:underline; text-under
 
   var state = {
     unlocked: false, view: 'overview', days: 7, demo: true, pin: '', liveVerified: false,
-    data: null, loading: false, extDate: '', extDirty: false, modalPlatform: '', loadError: ''
+    data: null, loading: false, extDate: '', extDirty: false, modalPlatform: '', loadError: '', planFilter: 'all'
   };
   var pin = { value: '', attempts: 0, lockedUntil: 0, busy: false };
 
@@ -1961,7 +2171,7 @@ a.blog-title:hover{color:var(--brand-ink); text-decoration:underline; text-under
     var hasData = !!data;
     $('#noData').hidden = hasData;
     if (!hasData) renderNoDataState();
-    ['overview', 'channels', 'reverse', 'platforms', 'blog'].forEach(function (v) {
+    ['overview', 'channels', 'reverse', 'platforms', 'blog', 'planner'].forEach(function (v) {
       var sec = $('#view-' + v);
       sec.hidden = !hasData || state.view !== v;
     });
@@ -1993,10 +2203,14 @@ a.blog-title:hover{color:var(--brand-ink); text-decoration:underline; text-under
     renderReverse(data);
     renderPlatforms(data);
     renderBlog(data);
+    renderPlanner(data);
 
     $('#sideSync').innerHTML = (state.demo || data.source === 'demo')
       ? '데모 샘플 데이터<br>마지막 갱신 ' + updated
       : '퍼널유입로그 · 외부지표 · 플랫폼성과<br>마지막 동기화 ' + updated;
+
+    // 📅 실행 플래너를 보고 있으면 GitHub PR·배포 현황을 자동 조회(60초 캐시)
+    if (state.view === 'planner') loadGitHubStatus(false);
   }
 
   function renderOverview(data) {
@@ -2406,6 +2620,293 @@ a.blog-title:hover{color:var(--brand-ink); text-decoration:underline; text-under
           '</div>' + go + '</div>';
       }).join('');
     }
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     📅 실행 플래너 — 콘텐츠플랜(실시간 시트 / 스냅샷 폴백) · GitHub 실시간 PR·배포
+     ════════════════════════════════════════════════════════════════════ */
+  function planStatusCls(s) {
+    if (s === '완료') return 'done';
+    if (s === '진행중') return 'doing';
+    if (s === '대기') return 'wait';
+    if (s === '보류') return 'hold';
+    if (s === '예정') return 'later';
+    return 'wait';
+  }
+
+  /* Apps Script data.contentPlan(또는 스냅샷) → { live, updatedAt, total, counts, items } */
+  function normalizeContentPlan(cp) {
+    var live = !!(cp && Array.isArray(cp.items) && cp.items.length);
+    var raw = live ? cp.items : CONTENT_PLAN_SNAPSHOT;
+    var items = [];
+    for (var i = 0; i < raw.length; i++) {
+      var it = raw[i] || {};
+      var title = String(it.title == null ? '' : it.title).trim();
+      if (!title) continue;
+      var status = String(it.status == null ? '' : it.status).trim();
+      if (PLAN_STATUS_ORDER.indexOf(status) < 0) status = status || '대기';
+      items.push({
+        id: String(it.id == null ? '' : it.id).trim(),
+        category: String(it.category == null ? '' : it.category).trim(),
+        title: title,
+        status: status,
+        owner: String(it.owner == null ? '' : it.owner).trim(),
+        updatedAt: String(it.updatedAt == null ? '' : it.updatedAt).trim(),
+        link: safeUrl(it.link),
+        note: String(it.note == null ? '' : it.note).trim()
+      });
+    }
+    var counts = {};
+    PLAN_STATUS_ORDER.forEach(function (s) { counts[s] = 0; });
+    items.forEach(function (x) { if (counts[x.status] !== undefined) counts[x.status]++; });
+    var updatedAt = String((cp && cp.updatedAt) || '').trim() || CONTENT_PLAN_SNAPSHOT_AT;
+    return { live: live, updatedAt: updatedAt, total: items.length, counts: counts, items: items };
+  }
+
+  function planRowHtml(it) {
+    var cls = planStatusCls(it.status);
+    var cat = it.category ? '<span class="plan-cat">' + esc(it.category) + '</span>' : '';
+    var note = it.note ? '<p class="plan-note">' + esc(it.note) + '</p>' : '';
+    var meta = [];
+    if (it.owner) meta.push('<span class="plan-meta-item">담당 <b>' + esc(it.owner) + '</b></span>');
+    if (it.updatedAt) meta.push('<span class="plan-meta-item">' + esc(kstStampLabel(it.updatedAt) || it.updatedAt) + '</span>');
+    if (it.link) meta.push('<a class="plan-link" href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer">링크 열기 ↗</a>');
+    return '<div class="plan-row is-' + cls + '" data-id="' + esc(it.id) + '" data-status="' + esc(it.status) + '">' +
+      '<span class="plan-id">' + esc(it.id || '•') + '</span>' +
+      '<div class="plan-main"><div class="plan-title-row"><strong class="plan-title">' + esc(it.title) + '</strong>' + cat + '</div>' +
+      note +
+      (meta.length ? '<div class="plan-meta">' + meta.join('') + '</div>' : '') +
+      '</div>' +
+      '<span class="plan-status ' + cls + '">' + esc(it.status) + '</span>' +
+      '</div>';
+  }
+
+  function renderGitHubPrivateRow(cp) {
+    var el = $('#ghPrivate');
+    if (!el) return;
+    var hit = (cp && cp.items ? cp.items : []).filter(function (it) {
+      return /setup-wizard/i.test(it.title) || /wizard/i.test(it.category);
+    })[0];
+    var html = '<div class="gh-private-id"><span aria-hidden="true">🔒</span><strong>marketing-setup-wizard</strong><span class="gh-priv-tag">Private</span></div>';
+    if (hit) {
+      html += '<div class="gh-private-status"><span class="plan-status ' + planStatusCls(hit.status) + '">' + esc(hit.status) + '</span><span>' + esc(hit.note || hit.title) + '</span></div>';
+    } else {
+      html += '<div class="gh-private-status"><span>시트에 상태 행이 없습니다</span></div>';
+    }
+    html += '<span class="gh-private-note">Private 저장소 — GitHub API 조회 제외 · 콘텐츠플랜 시트 상태 줄로 표시</span>';
+    el.innerHTML = html;
+  }
+
+  function renderPlanner(data) {
+    var cp = normalizeContentPlan(data && data.contentPlan);
+    var isDemo = !!(state.demo || (data && data.source === 'demo'));
+    var live = cp.live && !isDemo;
+    var badge = $('#planSourceBadge');
+    badge.className = 'plan-source' + (live ? '' : ' snap');
+    badge.textContent = live ? '실시간 시트' : '스냅샷 폴백';
+    $('#plannerSub').textContent = '콘텐츠플랜 ' + num(cp.total) + '건 · 완료 ' + num(cp.counts['완료']) + ' · 진행중 ' + num(cp.counts['진행중']) + ' · 대기 ' + num(cp.counts['대기']) + ' · 예정 ' + num(cp.counts['예정']) + ' · 보류 ' + num(cp.counts['보류']);
+    $('#plannerNote').textContent = live
+      ? '마스터 시트 콘텐츠플랜 탭 실시간 · 갱신 ' + (cp.updatedAt || '—')
+      : '마스터 시트 콘텐츠플랜 탭 · ' + CONTENT_PLAN_SNAPSHOT_AT + ' KST 스냅샷 (Apps Script 재배포 후 실시간 전환)';
+
+    $$('#planChips .plan-chip').forEach(function (b) {
+      var on = b.getAttribute('data-filter') === state.planFilter;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+
+    var allow = PLAN_FILTER_GROUPS[state.planFilter] || PLAN_FILTER_GROUPS.all;
+    var html = '';
+    PLAN_GROUPS.forEach(function (g) {
+      if (allow.indexOf(g.key) < 0) return;
+      var rows = cp.items.filter(function (it) { return g.statuses.indexOf(it.status) >= 0; });
+      if (!rows.length) return;
+      html += '<div class="plan-group" data-group="' + g.key + '">' +
+        '<div class="plan-group-head"><span>' + g.label + '</span><span class="plan-group-count">' + rows.length + '건</span></div>' +
+        '<div class="plan-rows">' + rows.map(planRowHtml).join('') + '</div></div>';
+    });
+    if (!html) html = '<div class="plan-empty">이 필터에 해당하는 항목이 없습니다.</div>';
+    $('#planGroups').innerHTML = html;
+
+    renderGitHubPrivateRow(cp);
+  }
+
+  /* ── GitHub 실시간 PR·배포 (api.github.com 공개 조회 · 0토큰) ───────── */
+  function ghTimeLabel(iso) {
+    var t = Date.parse(String(iso || ''));
+    if (!isFinite(t)) return '';
+    var d = new Date(t + 9 * 3600000);
+    return pad2(d.getUTCMonth() + 1) + '/' + pad2(d.getUTCDate()) + ' ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
+  }
+  function ghResetLabel() {
+    if (!ghState.rateReset) return '';
+    var d = new Date(ghState.rateReset * 1000 + 9 * 3600000);
+    return pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
+  }
+  function ghFetchJson(path) {
+    return fetch('https://api.github.com' + path, {
+      method: 'GET', cache: 'no-store', headers: { 'Accept': 'application/vnd.github+json' }
+    }).then(function (res) {
+      var rem = (res.headers && res.headers.get) ? res.headers.get('x-ratelimit-remaining') : null;
+      if (rem !== null && rem !== '') {
+        var n = Number(rem);
+        if (isFinite(n)) ghState.rateRemaining = n;
+      }
+      var rst = (res.headers && res.headers.get) ? res.headers.get('x-ratelimit-reset') : null;
+      if (rst !== null && rst !== '') {
+        var rn = Number(rst);
+        if (isFinite(rn) && rn > 0) ghState.rateReset = rn;
+      }
+      if (res.status === 403 || res.status === 429) {
+        return res.text().then(function (t) {
+          var msg = '';
+          try { msg = (JSON.parse(t) || {}).message || ''; } catch (err) { /* 무시 */ }
+          if (/rate limit/i.test(msg) || rem === '0') throw new Error('GitHub API 요청 한도 초과 (rate limit)' + (ghState.rateReset ? ' — ' + ghResetLabel() + ' 이후 다시 확인해 주세요.' : ' — 잠시 후 다시 확인해 주세요.'));
+          throw new Error('GitHub API HTTP ' + res.status + (msg ? ' · ' + msg : ''));
+        });
+      }
+      if (!res.ok) throw new Error('GitHub API HTTP ' + res.status);
+      return res.json();
+    }, function () {
+      throw new Error('네트워크 오류 — api.github.com 에 연결할 수 없습니다.');
+    });
+  }
+  function fetchGitHubRepo(entry) {
+    var base = '/repos/' + GH_OWNER + '/' + entry.repo;
+    var out = { repo: entry.repo, label: entry.label, openPulls: [], openCount: 0, commit: null, deploy: null, error: '' };
+    return ghFetchJson(base + '/pulls?state=open&per_page=10&sort=updated&direction=desc')
+      .then(function (pulls) {
+        var list = Array.isArray(pulls) ? pulls : [];
+        out.openCount = list.length;
+        out.openPulls = list.map(function (p) {
+          return { number: p.number, title: String(p.title || ''), url: safeUrl(p.html_url || '') };
+        });
+        return ghFetchJson(base + '/commits?per_page=1');
+      })
+      .then(function (commits) {
+        var c = Array.isArray(commits) && commits[0];
+        if (c) {
+          out.commit = {
+            sha: String(c.sha || '').slice(0, 7),
+            message: String((c.commit && c.commit.message) || '').split('\n')[0],
+            date: String((c.commit && c.commit.committer && c.commit.committer.date) || ''),
+            url: safeUrl(c.html_url || '')
+          };
+        }
+        // 최근 워크플로 실행 중 Pages 배포 실행을 찾는다 (공개 조회 가능 — /pages 엔드포인트는 미인증 시 404)
+        return ghFetchJson(base + '/actions/runs?per_page=5');
+      })
+      .then(function (runs) {
+        var list = (runs && Array.isArray(runs.workflow_runs)) ? runs.workflow_runs : [];
+        var pg = null;
+        for (var i = 0; i < list.length; i++) {
+          if (/pages/i.test(String(list[i].name || ''))) { pg = list[i]; break; }
+        }
+        if (pg) {
+          out.deploy = {
+            name: String(pg.name || ''),
+            status: String(pg.status || ''),
+            conclusion: String(pg.conclusion || ''),
+            createdAt: String(pg.created_at || ''),
+            url: safeUrl(pg.html_url || '')
+          };
+        }
+        ghState.repos[entry.repo] = out;
+        return out;
+      })
+      .catch(function (err) {
+        out.error = (err && err.message) ? err.message : '조회 실패';
+        ghState.repos[entry.repo] = out;
+        return out;
+      });
+  }
+  function loadGitHubStatus(force) {
+    var now = Date.now();
+    if (ghState.status === 'loading') return Promise.resolve();
+    if (!force && ghState.fetchedAt && (now - ghState.fetchedAt) < GH_TTL_MS) { renderGitHub(); return Promise.resolve(); }
+    ghState.status = 'loading';
+    ghState.error = '';
+    renderGitHub();
+    return Promise.all(GH_REPOS.map(fetchGitHubRepo)).then(function (results) {
+      var errs = [];
+      results.forEach(function (r) { if (r && r.error) errs.push(r.label + ' — ' + r.error); });
+      ghState.status = errs.length >= GH_REPOS.length ? 'error' : 'ok';
+      ghState.error = errs.join(' · ');
+      ghState.fetchedAt = errs.length ? 0 : Date.now();
+    }).catch(function (err) {
+      ghState.status = 'error';
+      ghState.error = (err && err.message) ? err.message : String(err || '네트워크 오류');
+      ghState.fetchedAt = 0;
+    }).then(function () { renderGitHub(); });
+  }
+  function renderGitHub() {
+    var grid = $('#ghGrid');
+    if (!grid) return;
+    var btn = $('#ghRefreshBtn');
+    if (btn) { btn.disabled = ghState.status === 'loading'; btn.textContent = ghState.status === 'loading' ? '확인 중…' : '다시 확인'; }
+    var html = '';
+    for (var i = 0; i < GH_REPOS.length; i++) {
+      var entry = GH_REPOS[i];
+      var r = ghState.repos[entry.repo];
+      var repoUrl = 'https://github.com/' + GH_OWNER + '/' + entry.repo;
+      var nameHtml = '<a class="gh-repo-name" href="' + repoUrl + '" target="_blank" rel="noopener noreferrer">' + esc(entry.repo) + ' ↗</a>';
+      if (!r) {
+        html += '<div class="gh-repo" data-repo="' + esc(entry.repo) + '"><div class="gh-repo-head">' + nameHtml + '</div>' +
+          '<div class="gh-empty">' + (ghState.status === 'loading' ? 'GitHub에서 불러오는 중…' : '아직 조회하지 않았습니다') + '</div></div>';
+        continue;
+      }
+      if (r.error) {
+        html += '<div class="gh-repo err" data-repo="' + esc(entry.repo) + '"><div class="gh-repo-head">' + nameHtml +
+          '<span class="gh-pr-count">조회 실패</span></div>' +
+          '<div class="gh-repo-err">' + esc(r.error) + '</div>' +
+          '<div class="gh-empty">「다시 확인」을 누르면 재시도합니다.</div></div>';
+        continue;
+      }
+      var prsHtml = r.openPulls.length
+        ? r.openPulls.map(function (p) {
+            var inner = '<b>#' + esc(p.number) + '</b><span>' + esc(p.title || '') + '</span>';
+            return p.url
+              ? '<a class="gh-pr" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>'
+              : '<div class="gh-pr">' + inner + '</div>';
+          }).join('')
+        : '<div class="gh-empty">열린 PR 없음</div>';
+      var cHtml = r.commit
+        ? '<div class="gh-commit"><small>최근 main 커밋</small>' +
+            (r.commit.url
+              ? '<a href="' + esc(r.commit.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.commit.sha) + ' · ' + esc(r.commit.message) + '</a>'
+              : '<span>' + esc(r.commit.sha) + ' · ' + esc(r.commit.message) + '</span>') +
+            '<span class="gh-commit-time">' + esc(ghTimeLabel(r.commit.date)) + '</span></div>'
+        : '<div class="gh-commit"><small>최근 main 커밋</small><span class="gh-empty">커밋 정보 없음</span></div>';
+      var dep = r.deploy;
+      var depCls = '', depTxt = 'Pages 배포 기록 없음';
+      if (dep) {
+        if (dep.status && dep.status !== 'completed') { depCls = 'warn'; depTxt = 'Pages 배포 중'; }
+        else if (dep.conclusion === 'success') { depCls = 'ok'; depTxt = 'Pages 배포 성공'; }
+        else if (dep.conclusion === 'cancelled') { depCls = ''; depTxt = 'Pages 배포 취소'; }
+        else { depCls = 'err'; depTxt = 'Pages 배포 실패'; }
+        var depTime = ghTimeLabel(dep.createdAt);
+        if (depTime) depTxt += ' · ' + depTime;
+      }
+      var siteUrl = 'https://apoco211.github.io/' + entry.repo + '/';
+      var footHtml = '<div class="gh-repo-foot"><span class="gh-pages-chip ' + depCls + '"><i></i>' + esc(depTxt) + '</span>' +
+        (dep && dep.url ? '<a class="gh-site-link" href="' + esc(dep.url) + '" target="_blank" rel="noopener noreferrer">배포 로그 ↗</a>' : '') +
+        '<a class="gh-site-link" href="' + esc(siteUrl) + '" target="_blank" rel="noopener noreferrer">사이트 열기 ↗</a></div>';
+      html += '<div class="gh-repo" data-repo="' + esc(entry.repo) + '">' +
+        '<div class="gh-repo-head">' + nameHtml +
+          '<span class="gh-pr-count' + (r.openCount > 0 ? ' has' : '') + '">열린 PR ' + r.openCount + '</span></div>' +
+        '<div class="gh-open-list">' + prsHtml + '</div>' + cHtml + footHtml + '</div>';
+    }
+    grid.innerHTML = html;
+    var note = $('#ghNote');
+    var sub = $('#ghSub');
+    if (ghState.error) {
+      note.className = 'gh-note err';
+      note.textContent = '⚠️ ' + ghState.error + ' — 잠시 후 「다시 확인」을 눌러 주세요.';
+    } else {
+      note.className = 'gh-note';
+      note.textContent = 'api.github.com 공개 조회 (인증 없음 · 0토큰)' + (ghState.rateRemaining !== null ? ' · 남은 호출 한도 ' + num(ghState.rateRemaining) + '회' : '') + (ghState.rateReset ? ' (' + ghResetLabel() + ' 리셋)' : '');
+    }
+    sub.textContent = '공개 저장소 3곳 · api.github.com 직접 조회 (0토큰)' + (ghState.fetchedAt ? ' · 최근 확인 ' + hhmm(new Date(ghState.fetchedAt).toISOString()) : '');
   }
 
   function mergedReverseItems(rev) {
@@ -2967,6 +3468,16 @@ a.blog-title:hover{color:var(--brand-ink); text-decoration:underline; text-under
       toast(mdLabel(state.extDate) + ' 지표를 입력칸에 불러왔습니다');
     });
 
+    // 📅 실행 플래너 — 상태 필터 칩 · GitHub 다시 확인
+    var planChips = $('#planChips');
+    if (planChips) planChips.addEventListener('click', function (e) {
+      var b = e.target.closest('.plan-chip'); if (!b) return;
+      state.planFilter = b.getAttribute('data-filter') || 'all';
+      if (state.data) renderPlanner(state.data); else renderAll();
+    });
+    var ghBtn = $('#ghRefreshBtn');
+    if (ghBtn) ghBtn.addEventListener('click', function () { loadGitHubStatus(true); });
+
     // 플랫폼 카드 → 입력 모달
     $('#platformCards').addEventListener('click', function (e) {
       var b = e.target.closest('[data-edit]'); if (!b) return;
@@ -3006,7 +3517,7 @@ a.blog-title:hover{color:var(--brand-ink); text-decoration:underline; text-under
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
   // 테스트/디버그용 (외부에서 상태 확인)
-  window.__mdDebug = { state: state, config: CONFIG, aggregateDemo: aggregateDemo, platformTotals: platformTotals, buildPlatformItems: buildPlatformItems, normalizeBlogExposure: normalizeBlogExposure };
+  window.__mdDebug = { state: state, config: CONFIG, aggregateDemo: aggregateDemo, platformTotals: platformTotals, buildPlatformItems: buildPlatformItems, normalizeBlogExposure: normalizeBlogExposure, normalizeContentPlan: normalizeContentPlan, CONTENT_PLAN_SNAPSHOT: CONTENT_PLAN_SNAPSHOT, ghState: ghState, loadGitHubStatus: loadGitHubStatus, renderPlanner: renderPlanner };
 })();
 </script>
 <script>

@@ -44,6 +44,8 @@
  *   · POST { action:"blogcheck", pin, checkedAt, items:[{title,url,published,status}] }  ← 블로그노출 탭 전체 갱신
  *          (status: '정상' | '누락의심' | '반영중' — check.sh 0토큰 정기점검이 보냄)
  *   · GET  ?action=dashboard... 응답 data.blogExposure 에 블로그노출 탭 내용 포함
+ *   · GET  ?action=contentplan&pin=<DASHBOARD_PIN>  ← 콘텐츠플랜(실행 플래너) 탭만 조회
+ *   · GET  ?action=dashboard... 응답 data.contentPlan 에 콘텐츠플랜 탭 내용 포함
  *   · POST { eventType:"track", event, sessionId, src, step, path, ts, ... }  ← 추적(track.js)
  *          추적 요청은 상담 행을 만들지 않고 메일도 보내지 않습니다.
  *
@@ -60,6 +62,7 @@ var DASHBOARD_CONFIG = {
   PLATFORM_SHEET: '플랫폼성과',
   CONSULT_SHEET: '상담접수',
   BLOG_SHEET: '블로그노출',
+  CONTENT_PLAN_SHEET: '콘텐츠플랜',
   TZ: 'Asia/Seoul',
   PIN_PROPERTY: 'DASHBOARD_PIN',
   DEFAULT_PIN: '',
@@ -74,6 +77,9 @@ var REVERSE_HEADERS = ['날짜', '순번', '채널', '유형', '대상', 'URL', 
 /* 블로그노출: apoco21 네이버 블로그 최근 글의 검색 노출 점검 결과 (0토큰 check.sh 가 POST action:blogcheck 로 갱신) */
 var BLOG_HEADERS = ['제목', 'URL', '발행일', '노출상태', '최근점검일'];
 var BLOG_STATUSES = ['정상', '누락의심', '반영중'];
+/* 콘텐츠플랜: 실행 플래너(📅) — 한 행 = 할 일 하나. 상태 표준: 완료/진행중/대기/보류/예정 */
+var CONTENT_PLAN_HEADERS = ['id', '카테고리', '항목', '상태', '담당', '갱신시각', '링크', '비고'];
+var CONTENT_PLAN_STATUSES = ['완료', '진행중', '대기', '보류', '예정'];
 /* 플랫폼성과: 한 행 = 날짜 × 플랫폼 × 상품(크몽 P1~P3). 상품 칸이 빈 행이 플랫폼 요약 행(지표·실적·메모). */
 var PLATFORM_HEADERS = ['날짜', '플랫폼', '상품', '노출', '클릭', '비즈머니', '문의', '받은요청', '매칭', '고객열람', '답장', '잔여캐시', '프로필조회', '채팅문의', '단골', '지역광고', '상태', '진단메모', '상담', '계약', '수주금액', '지출', '순수익', '갱신시각'];
 var PLATFORM_ORDER = ['kmong', 'soomgo', 'daangn'];
@@ -118,13 +124,20 @@ function doPost(e) {
 function dashboardHandleGet_(e) {
   var p = (e && e.parameter) || {};
   var action = String(p.action || '');
-  if (action !== 'ping' && action !== 'dashboard') return null;
+  if (action !== 'ping' && action !== 'dashboard' && action !== 'contentplan') return null;
 
   if (!checkDashboardPin_(p.pin)) {
     return jsonOut_({ ok: false, code: 'bad_pin', message: 'PIN이 일치하지 않습니다.' });
   }
   if (action === 'ping') {
     return jsonOut_({ ok: true, data: { service: 'marketing-dashboard', time: new Date().toISOString() } });
+  }
+  if (action === 'contentplan') {
+    try {
+      return jsonOut_({ ok: true, data: readContentPlan_() });
+    } catch (err) {
+      return jsonOut_({ ok: false, code: 'contentplan_error', message: String((err && err.message) || err) });
+    }
   }
   var days = (p.days === undefined || p.days === '') ? 7 : Number(p.days);
   if (!isFinite(days) || days < 0) days = 7;
@@ -695,6 +708,7 @@ function buildDashboard_(days, dateParam) {
     platforms: { date: platDate, items: platItems, totals: platTotals },
     leads: leads,
     blogExposure: readBlogExposure_(),
+    contentPlan: readContentPlan_(),
     logCount: logRows.length
   };
 }
@@ -732,6 +746,37 @@ function readBlogExposure_() {
 function blogCellText_(v, tz) {
   if (v instanceof Date) return Utilities.formatDate(v, tz || DASHBOARD_CONFIG.TZ, 'yyyy-MM-dd HH:mm');
   return String(v === null || v === undefined ? '' : v).trim();
+}
+
+/* 콘텐츠플랜 탭 → { updatedAt, total, counts:{완료,진행중,대기,보류,예정}, items:[{id,category,title,status,owner,updatedAt,link,note}] }
+   컬럼: id | 카테고리 | 항목 | 상태 | 담당 | 갱신시각 | 링크 | 비고  (상태: 완료/진행중/대기/보류/예정) */
+function readContentPlan_() {
+  var sheet = ensureSheet_(DASHBOARD_CONFIG.CONTENT_PLAN_SHEET, CONTENT_PLAN_HEADERS);
+  var lastRow = sheet.getLastRow();
+  var items = [];
+  var counts = { '완료': 0, '진행중': 0, '대기': 0, '보류': 0, '예정': 0 };
+  var latest = '';
+  var ssTz = '';
+  try { ssTz = sheet.getParent().getSpreadsheetTimeZone(); } catch (tzErr) { ssTz = ''; }
+  if (lastRow >= 2) {
+    var values = sheet.getRange(2, 1, lastRow - 1, CONTENT_PLAN_HEADERS.length).getValues();
+    for (var i = 0; i < values.length; i++) {
+      var r = values[i];
+      var id = blogCellText_(r[0], ssTz);
+      var title = blogCellText_(r[2], ssTz);
+      if (!id && !title) continue;
+      var category = blogCellText_(r[1], ssTz);
+      var status = blogCellText_(r[3], ssTz);
+      var owner = blogCellText_(r[4], ssTz);
+      var updatedAt = blogCellText_(r[5], ssTz);
+      var link = blogCellText_(r[6], ssTz);
+      var note = blogCellText_(r[7], ssTz);
+      if (counts[status] !== undefined) counts[status]++;
+      if (updatedAt && updatedAt > latest) latest = updatedAt;
+      items.push({ id: id, category: category, title: title, status: status, owner: owner, updatedAt: updatedAt, link: link, note: note });
+    }
+  }
+  return { updatedAt: latest, total: items.length, counts: counts, items: items };
 }
 
 function readLogRows_(fromStr, toStr) {
