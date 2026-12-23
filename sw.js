@@ -5,7 +5,7 @@
    · 아이콘·매니페스트 등 정적 자원만 캐시 우선
    · 캐시 이름을 올릴 때마다(v1.1 → v1.2 → v1.3 → v1.4) activate 단계에서 옛 캐시 자동 삭제 + skipWaiting/clients.claim으로 즉시 교체
 */
-const CACHE_NAME = 'marketing-dashboard-v1.4';
+const CACHE_NAME = 'marketing-dashboard-v1.5';
 const STATIC_ASSETS = [
   './manifest.json',
   './icon-192.png',
