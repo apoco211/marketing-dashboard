@@ -1,11 +1,11 @@
-/* 마케팅 대시보드 서비스 워커 — v1.3
+/* 마케팅 대시보드 서비스 워커 — v1.4
    · HTML(내비게이션 / .html / '/')은 항상 네트워크 우선 → 최신 index.html 반영, 실패 시에만 캐시 폴백
    · Apps Script 등 외부 API(script.google.com / script.googleusercontent.com) 요청은 가로채지 않고 그대로 통과
      (SW가 302 리다이렉트·CORS 응답을 감싸지 않아 모바일 Safari/PWA에서도 안전)
    · 아이콘·매니페스트 등 정적 자원만 캐시 우선
-   · 캐시 이름을 올릴 때마다(v1.1 → v1.2 → v1.3) activate 단계에서 옛 캐시 자동 삭제 + skipWaiting/clients.claim으로 즉시 교체
+   · 캐시 이름을 올릴 때마다(v1.1 → v1.2 → v1.3 → v1.4) activate 단계에서 옛 캐시 자동 삭제 + skipWaiting/clients.claim으로 즉시 교체
 */
-const CACHE_NAME = 'marketing-dashboard-v1.3';
+const CACHE_NAME = 'marketing-dashboard-v1.4';
 const STATIC_ASSETS = [
   './manifest.json',
   './icon-192.png',
